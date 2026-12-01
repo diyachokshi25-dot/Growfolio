@@ -2,6 +2,42 @@
 
 A facts-only FAQ prototype for five HDFC mutual-fund pages, with a client-side SIP illustration calculator and a relative scheme-category risk display. The Vercel deployment uses a FastAPI API, a static browser UI, Groq `openai/gpt-oss-20b` for answer generation, and a bundled TF-IDF vector index. It does not need a hosted vector database, does not provide investment advice, and does not save questions and answers.
 
+**GitHub:** [diyachokshi25-dot/Growfolio](https://github.com/diyachokshi25-dot/Growfolio) · **Live prototype:** [growfolio-orcin.vercel.app](https://growfolio-orcin.vercel.app/)
+
+## Source list
+
+The assistant indexes only the five Groww pages below. It does not follow links from those pages. The HDFC Mutual Fund website is listed as a reference only and is not scraped or indexed. See the [source CSV](sources.csv) for machine-readable details.
+
+| Page | Scope | URL |
+| --- | --- | --- |
+| HDFC Mutual Fund overview | Indexed | [groww.in](https://groww.in/mutual-funds/amc/hdfc-mutual-funds) |
+| HDFC Large Cap Fund Direct Growth | Indexed | [groww.in](https://groww.in/mutual-funds/hdfc-large-cap-fund-direct-growth) |
+| HDFC Flexi Cap Direct Plan Growth | Indexed | [groww.in](https://groww.in/mutual-funds/hdfc-equity-fund-direct-growth) |
+| HDFC ELSS Tax Saver Fund Direct Plan Growth | Indexed | [groww.in](https://groww.in/mutual-funds/hdfc-elss-tax-saver-fund-direct-plan-growth) |
+| HDFC Mid Cap Fund Direct Growth | Indexed | [groww.in](https://groww.in/mutual-funds/hdfc-mid-cap-fund-direct-growth) |
+| HDFC Mutual Fund official website | Reference only; not indexed | [hdfcfund.com](https://www.hdfcfund.com/) |
+
+## Sample Q&A
+
+These examples reflect source data fetched on **2026-11-17**. Scheme details may since have changed; follow the citation for current information. More examples are in [sample_qa.md](sample_qa.md).
+
+1. **What is the expense ratio of HDFC Large Cap Fund Direct Growth?**
+   The displayed expense ratio is 1.00%. [Source](https://groww.in/mutual-funds/hdfc-large-cap-fund-direct-growth) · Last updated from sources: 2026-11-17
+2. **What is the minimum SIP for HDFC Flexi Cap?**
+   The minimum SIP shown is ₹100. [Source](https://groww.in/mutual-funds/hdfc-equity-fund-direct-growth) · Last updated from sources: 2026-11-17
+3. **What is the exit load for HDFC Mid Cap Fund?**
+   The page states an exit load of 1% if units are redeemed within one year. [Source](https://groww.in/mutual-funds/hdfc-mid-cap-fund-direct-growth) · Last updated from sources: 2026-11-17
+4. **Does HDFC ELSS Tax Saver Fund have a lock-in?**
+   The page labels the scheme “ELSS • 3Y Lock-in”; it also states that the exit load is nil. [Source](https://groww.in/mutual-funds/hdfc-elss-tax-saver-fund-direct-plan-growth) · Last updated from sources: 2026-11-17
+5. **What riskometer does HDFC Flexi Cap show?**
+   The page labels it “Very High Risk.” [Source](https://groww.in/mutual-funds/hdfc-equity-fund-direct-growth) · Last updated from sources: 2026-11-17
+6. **What is HDFC Large Cap Fund's benchmark?**
+   The page lists NIFTY 100 Total Return Index as its benchmark. [Source](https://groww.in/mutual-funds/hdfc-large-cap-fund-direct-growth) · Last updated from sources: 2026-11-17
+7. **How do I download a mutual fund statement?**
+   The five indexed pages do not provide statement-download steps, so this assistant cannot confirm them. [Source](https://groww.in/mutual-funds/amc/hdfc-mutual-funds) · Last updated from sources: 2026-11-17
+8. **Which fund should I buy?**
+   I can provide scheme facts, but not investment recommendations or advice. [Source](https://groww.in/mutual-funds/amc/hdfc-mutual-funds) · Last updated from sources: 2026-11-17
+
 ## Deploy on Vercel
 
 1. In Vercel, import `diyachokshi25-dot/Growfolio` from GitHub. Use the repository root and a Python 3.11+ runtime. The root `app.py` exports the FastAPI `app`; `public/index.html` is the browser UI.
@@ -46,4 +82,8 @@ The API health check is `/api/health`. If Vercel environment variables change, r
 - This is a demo, not a production financial-support service. Review source freshness, security, cost, rate limits, privacy, and provider terms before public use.
 - Configure Vercel Firewall rate limits before sharing the public URL; visitors consume Vercel compute and Groq usage.
 
-**Disclaimer:** Facts only. The calculator is indicational, not a return forecast or guarantee. The category-based risk comparison is non-official and does not predict returns. Neither feature provides investment, legal, or tax advice or recommendations. Do not enter PAN, Aadhaar, account numbers, OTPs, phone numbers, or email addresses.
+## Disclaimer
+
+> Facts only. This assistant is for general scheme information and does not provide investment, legal, or tax advice, make recommendations, or compare performance. Scheme details can change; verify them on the linked source page. Do not enter PAN, Aadhaar, account numbers, OTPs, email addresses, or phone numbers.
+
+The calculator is **indicational only**: it illustrates a calculation using a historical return and is not a forecast or guarantee. The category-based risk comparison is non-official and does not predict returns. Neither feature provides investment advice or recommendations.
